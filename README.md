@@ -2,6 +2,8 @@
 
 Free stylish name generator API for **Free Fire** and gaming profiles. Convert any name into 24+ stylish Unicode styles — gothic, bold, script, frames and more. No API key needed.
 
+🚀 **Live Demo:** https://ff-name-api.saeid9m.workers.dev/api/name?name=SAEID
+
 🌐 Website: [freefirebio.pages.dev](https://freefirebio.pages.dev) — 650+ bio codes & 2,200+ name styles
 
 ## ✨ Features
