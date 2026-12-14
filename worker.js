@@ -104,11 +104,6 @@ return json({ styles: Object.keys(allStyles("A"))});
 if (path === "/api/bio") {
 return json({ bio: BIOS[Math.floor(Math.random() * BIOS.length)]});
 }
-if (path === "/api/check") {
-      const uid = (url.searchParams.get("uid") || "").trim();
-      if (!/^\d{5,15}$/.test(uid)) return json({ error: "valid uid required, e.g. /api/check?uid=2519760429" }, 400);
-      return json(await checkUid(uid));
-    }
     if (path === "/api/name" || path === "/api/random") {
 if (!name) return json({ error: "name parameter is required, e.g. /api/name?name=SAEID"}, 400);
 const styles = allStyles(name);
