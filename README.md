@@ -31,6 +31,7 @@ Free stylish name generator API for **Free Fire** and gaming profiles. Convert a
 | `GET /api/styles` | List of style names |
 | `GET /api/random?name=SAEID` | One random style |
 | `GET /api/bio` | Random Free Fire bio code |
+| `GET /api/check?uid=2519760429` | Free Fire UID → nickname check |
 
 ### Example response
 
