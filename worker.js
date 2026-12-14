@@ -67,29 +67,6 @@ return out;
 }
 
 
-// UID -> nickname check via Garena Shop2Game (same method top-up sites use).
-// NOTE: Garena may block datacenter IPs with a captcha. If that happens,
-// paste a fresh Shop2Game cookie below (from your browser) and redeploy.
-const SHOP2GAME_COOKIE = ""; // <-- paste cookie here if check stops working
-
-async function checkUid(uid) {
-  const res = await fetch("https://shop2game.com/api/auth/player_id_login", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "User-Agent": "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36",
-      "Origin": "https://shop2game.com",
-      "Referer": "https://shop2game.com/app/100067/idlogin",
-      ...(SHOP2GAME_COOKIE ? { "Cookie": SHOP2GAME_COOKIE } : {}),
-    },
-    body: JSON.stringify({ app_id: 100067, login_id: uid }),
-  });
-  const data = await res.json().catch(() => null);
-  if (!data) return { uid, error: "no response from Garena" };
-  if (data.url) return { uid, error: "captcha blocked by Garena - cookie needed", captcha: true };
-  if (data.nickname) return { uid, nickname: data.nickname, region: data.region || null, valid: true };
-  return { uid, valid: false, error: data.msg || "UID not found" };
-}
 
 function json(data, status = 200) {
 return new Response(JSON.stringify(data, null, 2), {
@@ -117,7 +94,6 @@ endpoints: {
 "/api/styles": "list of styles",
 "/api/random?name=SAEID": "one random style",
 "/api/bio": "random Free Fire bio code",
-          "/api/check?uid=2519760429": "Free Fire UID -> nickname check",
 },
 website: "https://freefirebio.pages.dev",
 });
